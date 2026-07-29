@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050816" />
+  <script>document.documentElement.dataset.theme=localStorage.getItem('classorbit_theme')||'dark';</script>
+  <title>ClassOrbit — Your class, in sync</title>
+  <link rel="stylesheet" href="/css/style.css?v=9" />
+  <link rel="stylesheet" href="/css/brand-v5.css?v=9" />
+</head>
+<body class="auth-body auth-v2 brand-auth">
+  <div class="auth-grid" aria-hidden="true"></div>
+  <div class="auth-orb auth-orb-one" aria-hidden="true"></div>
+  <div class="auth-orb auth-orb-two" aria-hidden="true"></div>
+
+  <header class="auth-topbar">
+    <a class="auth-wordmark" href="/" aria-label="ClassOrbit home">
+      <img src="/img/classOrbit.png" alt="" />
+      <span>ClassOrbit</span>
+    </a>
+    <div class="lang-toggle" aria-label="Language">
+      <button class="theme-auth-toggle" type="button" data-theme-toggle aria-label="Switch theme">☀</button>
+      <button class="lang-btn active" data-lang="en"><span data-i18n="lang-english">English</span></button>
+      <button class="lang-btn" data-lang="ja"><span data-i18n="lang-japanese">日本語</span></button>
+    </div>
+  </header>
+
+  <main class="auth-stage">
+    <section class="auth-story">
+      <div class="eyebrow"><span class="live-dot"></span> Classroom OS · 2026</div>
+      <h1>One space.<br /><span>Every class moment.</span></h1>
+      <p data-i18n="brand-subtitle">Your classroom, connected in real time.</p>
+
+      <div class="orbit-preview" aria-hidden="true">
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
+        <div class="orbit-core">
+          <img src="/img/classOrbit.png" alt="" />
+        </div>
+        <div class="orbit-node node-chat">✦<span>Live chat</span></div>
+        <div class="orbit-node node-files">↗<span>Files</span></div>
+        <div class="orbit-node node-alerts">●<span>Updates</span></div>
+      </div>
+
+      <div class="auth-metrics">
+        <div><strong>Real-time</strong><span>Class communication</span></div>
+        <div><strong>One hub</strong><span>Messages & files</span></div>
+        <div><strong>Secure</strong><span>Verified access</span></div>
+      </div>
+    </section>
+
+    <section class="auth-panel-wrap">
+      <div class="auth-panel-glow" aria-hidden="true"></div>
+      <div class="auth-card auth-card-v2">
+        <div class="auth-card-head">
+          <div>
+            <span class="panel-kicker">WELCOME TO CLASSORBIT</span>
+            <h2 id="auth-heading">Enter your orbit</h2>
+          </div>
+          <span class="secure-chip"><span>●</span> Secure</span>
+        </div>
+
+        <div class="role-tabs" aria-label="Account role">
+          <button class="role-tab active" type="button" data-role="student" aria-pressed="true"><span class="role-icon">S</span><span><strong data-i18n="role-student">Student</strong><small>Join your class</small></span></button>
+          <button class="role-tab" type="button" data-role="teacher" aria-pressed="false"><span class="role-icon">T</span><span><strong data-i18n="role-teacher">Teacher</strong><small>Manage your class</small></span></button>
+        </div>
+        <p id="selected-role-status" class="selected-role-status"><span></span><b>Student access selected</b></p>
+
+        <div class="mode-tabs" aria-label="Authentication mode">
+          <button class="mode-tab active" type="button" data-mode="login" data-i18n="mode-login">Login</button>
+          <button class="mode-tab" type="button" data-mode="signup" data-i18n="mode-signup">Sign Up</button>
+        </div>
+
+        <p id="auth-error" class="form-error hidden" role="alert" aria-live="polite"></p>
+        <p id="auth-success" class="form-success hidden" role="status" aria-live="polite"></p>
+        <div id="verification-cta" class="verification-cta hidden" aria-live="polite">
+          <p id="verification-cta-message" class="verification-cta-message"></p>
+          <div class="verification-cta-actions">
+            <button type="button" id="resend-verification-btn" class="btn-secondary" data-i18n="resend-verification-email">Resend code</button>
+            <a href="/verify-email.html" id="open-verification-page" class="btn-link" data-i18n="open-verification-page">Open verification page</a>
+          </div>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="login-email" data-i18n="label-email">Email</label>
+            <div class="input-shell"><span class="field-icon">@</span><input type="email" id="login-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" data-i18n-attr="placeholder:placeholder-email" placeholder="you@school.edu" required /></div>
+          </div>
+          <div class="field">
+            <label for="login-class" data-i18n="label-class">Class Name</label>
+            <div class="input-shell"><span class="field-icon">◇</span><input type="text" id="login-class" name="className" autocomplete="organization" data-i18n-attr="placeholder:placeholder-class" placeholder="e.g. 2SO" /></div>
+          </div>
+          <div class="field">
+            <label for="login-password" data-i18n="label-password">Password</label>
+            <div class="input-shell"><span class="field-icon">⌁</span><input type="password" id="login-password" name="password" autocomplete="current-password" data-i18n-attr="placeholder:placeholder-password" placeholder="••••••••" required /><button class="password-toggle" type="button" data-password-target="login-password" aria-label="Show password">Show</button></div>
+          </div>
+          <button type="submit" class="btn-primary auth-submit-btn" id="login-submit-btn">
+            <span id="login-role-label" data-i18n="btn-login-student">Login as Student</span><span class="button-arrow">↗</span>
+          </button>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden" novalidate>
+          <div class="field">
+            <label for="signup-name" data-i18n="label-name">Full Name</label>
+            <div class="input-shell"><span class="field-icon">◎</span><input type="text" id="signup-name" name="name" autocomplete="name" data-i18n-attr="placeholder:placeholder-name" placeholder="Your full name" required /></div>
+          </div>
+          <div class="field">
+            <label for="signup-email" data-i18n="label-email">Email</label>
+            <div class="input-shell"><span class="field-icon">@</span><input type="email" id="signup-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" data-i18n-attr="placeholder:placeholder-email" placeholder="you@school.edu" required /></div>
+          </div>
+          <div class="field">
+            <label for="signup-class" data-i18n="label-class">Class Name</label>
+            <div class="input-shell"><span class="field-icon">◇</span><input type="text" id="signup-class" name="className" autocomplete="organization" data-i18n-attr="placeholder:placeholder-class" placeholder="e.g. 2SO" /></div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="signup-password" data-i18n="label-password">Password</label>
+              <div class="input-shell"><input type="password" id="signup-password" name="password" autocomplete="new-password" data-i18n-attr="placeholder:placeholder-password-min" placeholder="6+ characters" minlength="6" required /></div>
+            </div>
+            <div class="field">
+              <label for="signup-password-confirm" data-i18n="label-confirm-password">Confirm</label>
+              <div class="input-shell"><input type="password" id="signup-password-confirm" name="confirmPassword" autocomplete="new-password" data-i18n-attr="placeholder:placeholder-confirm-password" placeholder="Repeat password" required /></div>
+            </div>
+          </div>
+          <div class="password-meter" aria-hidden="true"><span></span><span></span><span></span><small id="password-strength">Use 6 or more characters</small></div>
+          <button type="submit" class="btn-primary auth-submit-btn" id="signup-submit-btn">
+            <span id="signup-role-label" data-i18n="btn-signup-student">Create Student Account</span><span class="button-arrow">↗</span>
+          </button>
+        </form>
+
+        <p class="auth-trust">By continuing, you agree to respectful classroom communication.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js?v=9"></script>
+  <script src="/js/i18n.js?v=9"></script>
+  <script src="/js/auth.js?v=9"></script>
+</body>
+</html>

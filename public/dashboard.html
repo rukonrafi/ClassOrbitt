@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#241b15" />
+  <script>document.documentElement.dataset.theme=localStorage.getItem('classorbit_theme')||'dark';</script>
+  <title>classOrbit — Class Workspace</title>
+  <link rel="stylesheet" href="/css/style.css?v=9" />
+  <link rel="stylesheet" href="/css/brand-v5.css?v=9" />
+</head>
+<body class="orbit-app">
+  <div class="paper-noise" aria-hidden="true"></div>
+  <div class="orbit-shell">
+    <aside class="orbit-sidebar" id="sidebar">
+      <div class="brand-panel">
+        <img class="brand-panel-logo" src="/img/classOrbit.png" alt="classOrbit" />
+        <button id="sidebar-close" class="round-action mobile-only" aria-label="Close menu">×</button>
+      </div>
+
+      <div class="class-pass">
+        <span class="class-pass-label">CURRENT ORBIT</span>
+        <strong id="rail-class-name">—</strong>
+        <span><i></i> Private class space</span>
+      </div>
+
+      <nav class="orbit-nav">
+        <button class="orbit-nav-item active" data-view="dashboard"><span class="nav-symbol">◒</span><span data-i18n="nav-announcements">Announcements</span><b id="announcement-badge" class="orbit-badge hidden"></b></button>
+        <button class="orbit-nav-item" data-view="group"><span class="nav-symbol">◎</span><span data-i18n="nav-group-chat">Class Group Chat</span></button>
+        <button class="orbit-nav-item" data-view="members"><span class="nav-symbol">◉</span><span data-i18n="nav-class-members">Class Members</span></button>
+        <span class="nav-caption" data-i18n="nav-direct-messages">Direct Messages</span>
+        <div id="dm-list" class="orbit-dm-list"></div>
+      </nav>
+
+      <footer class="orbit-sidebar-footer">
+        <button class="orbit-nav-item" data-view="profile"><span class="nav-symbol">◯</span><span data-i18n="nav-profile">My Profile</span></button>
+        <button class="orbit-nav-item" data-view="settings"><span class="nav-symbol">⌁</span><span data-i18n="nav-settings">Settings</span></button>
+        <button class="orbit-nav-item logout" id="logout-btn"><span class="nav-symbol">↗</span><span data-i18n="nav-logout">Logout</span></button>
+      </footer>
+    </aside>
+
+    <main class="orbit-main">
+      <header class="orbit-topbar">
+        <button id="sidebar-open" class="round-action mobile-only" aria-label="Open menu">☰</button>
+        <div class="page-identity">
+          <span>CLASSORBIT / <b>LIVE</b></span>
+          <h1 id="view-title">Announcements</h1>
+        </div>
+        <div class="topbar-tools">
+          <span class="connection-chip"><i></i> Connected</span>
+          <button class="round-action theme-quick-toggle" type="button" data-theme-toggle aria-label="Switch theme">☀</button>
+          <div class="notification-wrap">
+            <button class="round-action" id="bell-btn" aria-label="Notifications">●</button>
+            <b id="bell-badge" class="orbit-badge hidden"></b>
+          </div>
+          <button class="identity-chip" data-open-view="profile">
+            <img id="me-avatar" src="/img/default-avatar.svg" alt="" />
+            <span><small>Signed in as</small><strong id="me-name">Loading…</strong></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="orbit-welcome">
+        <div class="welcome-copy"><span>YOUR CLASSROOM, IN MOTION</span><strong id="welcome-text"></strong></div>
+        <div class="welcome-rings" aria-hidden="true"><i></i><i></i><b></b></div>
+      </div>
+
+      <section class="orbit-view" id="view-dashboard">
+        <div class="announcement-workspace">
+          <div class="feed-stack">
+            <div class="compose-card hidden" id="new-announcement-card">
+              <div class="card-title-row"><div><span class="section-code">TEACHER CONSOLE</span><h2>Create announcement</h2></div><span class="copper-disc">+</span></div>
+              <form id="announcement-form">
+                <input type="text" id="ann-title" data-i18n-attr="placeholder:ann-title-placeholder" placeholder="Announcement title" required />
+                <textarea id="ann-content" data-i18n-attr="placeholder:ann-content-placeholder" placeholder="Write the update your class needs…" rows="4" required></textarea>
+                <div class="compose-actions">
+                  <label class="orbit-file"><span>＋</span><b id="ann-file-name" data-i18n="ann-attach-file">Attach file</b><input type="file" id="ann-file" hidden /></label>
+                  <label class="orbit-check"><input type="checkbox" id="ann-pin" /><span data-i18n="ann-pin-checkbox">Pin this announcement</span></label>
+                  <button type="submit" class="copper-button" data-i18n="ann-submit-btn">Publish</button>
+                </div>
+              </form>
+            </div>
+            <div class="feed-heading"><div><span class="section-code">CLASS FEED</span><h2>Latest transmissions</h2></div><span class="feed-line"></span></div>
+            <div id="announcements-list" class="orbit-announcements"></div>
+          </div>
+
+          <aside class="context-column">
+            <div class="orbit-lens-card">
+              <div class="orbit-lens"><span id="rail-class-title">Your class</span><i></i></div>
+              <p>A focused digital room connecting teachers and students.</p>
+            </div>
+            <div class="metric-grid">
+              <div><span>Members</span><strong id="rail-member-count">—</strong></div>
+              <div><span>Online</span><strong id="rail-online-count">—</strong></div>
+              <div class="wide"><span>Your role</span><strong id="rail-role">—</strong></div>
+            </div>
+            <button class="outline-button" data-open-view="members">Explore class members <span>↗</span></button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="orbit-view hidden conversation-view" id="view-group">
+        <div class="conversation-shell">
+          <header class="conversation-header">
+            <div class="conversation-orbit"><span>◎</span></div>
+            <div><span class="section-code">SHARED CHANNEL</span><h2>Class Group</h2><p>Everyone in your class can see this conversation.</p></div>
+            <div class="conversation-status">LIVE</div>
+          </header>
+          <div class="online-rail" id="online-strip"></div>
+          <div class="message-stage" id="group-messages"></div>
+          <div class="typing-line hidden" id="group-typing"></div>
+          <form class="orbit-composer" id="group-form">
+            <label class="composer-attach" aria-label="Attach photo or file"><b>＋</b><span>Photo / file</span><input type="file" id="group-file" hidden /></label>
+            <span id="group-file-preview" class="composer-file hidden"></span>
+            <input type="text" id="group-text" data-i18n-attr="placeholder:chat-group-placeholder" placeholder="Write to your class…" autocomplete="off" />
+            <button type="submit" class="composer-send"><span>Send</span>↗</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="orbit-view hidden conversation-view" id="view-dm">
+        <div class="conversation-shell">
+          <header class="conversation-header">
+            <div class="conversation-orbit"><span>◉</span></div>
+            <div><span class="section-code">PRIVATE CHANNEL</span><h2>Direct message</h2><p>Visible only to you and this class member.</p></div>
+            <div class="conversation-status private">PRIVATE</div>
+          </header>
+          <div class="message-stage" id="dm-messages"></div>
+          <div class="typing-line hidden" id="dm-typing"></div>
+          <form class="orbit-composer" id="dm-form">
+            <label class="composer-attach" aria-label="Attach photo or file"><b>＋</b><span>Photo / file</span><input type="file" id="dm-file" hidden /></label>
+            <span id="dm-file-preview" class="composer-file hidden"></span>
+            <input type="text" id="dm-text" data-i18n-attr="placeholder:chat-dm-placeholder" placeholder="Write a private message…" autocomplete="off" />
+            <button type="submit" class="composer-send"><span>Send</span>↗</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="orbit-view hidden" id="view-members">
+        <div class="directory-header">
+          <div><span class="section-code">PRIVATE DIRECTORY</span><h2><span id="members-class-name">—</span> constellation</h2><p>Every verified person currently registered in your class.</p></div>
+          <div class="directory-count"><strong id="members-total">0</strong><span>members</span></div>
+        </div>
+        <div id="members-grid" class="orbit-member-grid"></div>
+      </section>
+
+      <section class="orbit-view hidden" id="view-profile">
+        <div class="profile-workspace">
+          <aside class="profile-portrait">
+            <div class="portrait-rings"><i></i><img id="profile-avatar" src="/img/default-avatar.svg" alt="Profile" /></div>
+            <span id="profile-preview-role" class="profile-role-token">Student</span>
+            <h2 id="profile-preview-name">Your name</h2>
+            <p id="profile-preview-headline">classOrbit member</p>
+            <label class="outline-button portrait-upload"><span data-i18n="profile-change-photo">Change photo</span><input type="file" id="avatar-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden /></label>
+          </aside>
+          <div class="profile-editor">
+            <div class="card-title-row"><div><span class="section-code">IDENTITY PROFILE</span><h2>Shape your class presence</h2></div><span class="verified-mark">VERIFIED</span></div>
+            <form id="profile-form">
+              <div class="editor-grid">
+                <label><span data-i18n="profile-display-name">Display name</span><input type="text" id="profile-name" maxlength="80" required /></label>
+                <label><span data-i18n="profile-headline">Headline / Position</span><input type="text" id="profile-headline" maxlength="100" data-i18n-attr="placeholder:profile-headline-placeholder" /></label>
+              </div>
+              <label><span data-i18n="profile-bio">About me</span><textarea id="profile-bio" maxlength="500" rows="5" data-i18n-attr="placeholder:profile-bio-placeholder"></textarea><small><b id="profile-bio-count">0</b>/500</small></label>
+              <div class="editor-grid">
+                <label><span data-i18n="profile-phone">Phone / Contact</span><input type="text" id="profile-phone" maxlength="40" data-i18n-attr="placeholder:profile-optional" /></label>
+                <label><span data-i18n="profile-email">Email</span><input type="email" id="profile-email" disabled /></label>
+                <label><span data-i18n="profile-role">Role</span><input type="text" id="profile-role" disabled /></label>
+                <label><span data-i18n="label-class">Class Name</span><input type="text" id="profile-class" disabled /></label>
+              </div>
+              <button type="submit" class="copper-button profile-submit" data-i18n="profile-save-btn">Save Changes</button>
+            </form>
+            <p id="profile-msg" class="form-success hidden"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="orbit-view hidden" id="view-settings">
+        <div class="settings-workspace">
+          <div class="settings-panel">
+            <span class="section-code">WORKSPACE CONTROL</span><h2 data-i18n="settings-title">Settings</h2>
+            <div class="setting-row"><div><strong data-i18n="settings-language">Language</strong><span>Choose your interface language.</span></div><div class="language-pills"><button class="lang-btn-settings active" data-lang="en"><span data-i18n="lang-english">English</span></button><button class="lang-btn-settings" data-lang="ja"><span data-i18n="lang-japanese">日本語</span></button></div></div>
+            <div class="setting-row theme-setting-row"><div><strong data-i18n="settings-theme">Appearance</strong><span data-i18n="settings-theme-description">Choose the look that feels best to you.</span></div><div class="theme-pills"><button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="true"><span>☾</span><b data-i18n="theme-dark">Orbit Dark</b></button><button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="false"><span>☀</span><b data-i18n="theme-light">Soft Cream</b></button><button type="button" class="theme-choice" data-theme-choice="midnight" aria-pressed="false"><span>✦</span><b data-i18n="theme-midnight">Midnight</b></button><button type="button" class="theme-choice" data-theme-choice="graphite" aria-pressed="false"><span>◐</span><b data-i18n="theme-graphite">Graphite</b></button></div></div>
+            <div class="account-table">
+              <div><span data-i18n="settings-name-label">Name</span><strong id="settings-name"></strong></div>
+              <div><span data-i18n="settings-email-label">Email</span><strong id="settings-email"></strong></div>
+              <div><span data-i18n="settings-role-label">Role</span><strong id="settings-role"></strong></div>
+              <div id="settings-class-row"><span data-i18n="settings-class-label">Class</span><strong id="settings-class"></strong></div>
+            </div>
+          </div>
+          <aside class="settings-identity">
+            <div class="settings-logo-disc"><img id="settings-avatar" src="/img/default-avatar.svg" alt="" /></div>
+            <span class="section-code">PUBLIC PROFILE</span><h3 id="settings-profile-name">Your profile</h3><p id="settings-profile-headline">Add a headline and introduction.</p>
+            <button type="button" id="settings-edit-profile" class="copper-button" data-i18n="settings-edit-profile">Edit Profile ↗</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="member-profile-modal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="member-profile-name">
+    <article class="profile-modal-card">
+      <button type="button" id="member-profile-close" class="profile-modal-close" aria-label="Close">×</button>
+      <div class="member-avatar-shell profile-modal-avatar"><img id="member-profile-avatar" class="avatar large" src="/img/default-avatar.svg" alt="" /></div>
+      <span id="member-profile-role" class="member-role">Student</span>
+      <h2 id="member-profile-name">Member</h2>
+      <p id="member-profile-headline" class="profile-modal-headline"></p>
+      <div class="profile-modal-section"><span>ABOUT</span><p id="member-profile-bio"></p></div>
+      <div class="profile-modal-section"><span>CONTACT</span><p id="member-profile-contact"></p></div>
+    </article>
+  </div>
+  <div id="toast-container" class="orbit-toasts"></div>
+  <script src="/socket.io/socket.io.js?v=9"></script>
+  <script src="/js/api.js?v=9"></script>
+  <script src="/js/i18n.js?v=9"></script>
+  <script src="/js/dashboard.js?v=9"></script>
+</body>
+</html>
